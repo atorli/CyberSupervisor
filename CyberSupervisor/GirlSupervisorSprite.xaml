@@ -1,0 +1,227 @@
+﻿<UserControl x:Class="CyberSupervisor.GirlSupervisorSprite"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             SnapsToDevicePixels="True">
+
+    <UserControl.Resources>
+        <!-- 左眼柔边肤色遮罩（吸取原画左眼周肤色，边缘羽化不生硬） -->
+        <RadialGradientBrush x:Key="LeftEyelidBrush" GradientOrigin="0.5,0.5" Center="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+            <GradientStop Color="#FFFFE4D5" Offset="0.0"/>
+            <GradientStop Color="#FFFEDBD0" Offset="0.80"/>
+            <GradientStop Color="#00FEDBD0" Offset="1.0"/>
+        </RadialGradientBrush>
+
+        <!-- 右眼柔边肤色遮罩 -->
+        <RadialGradientBrush x:Key="RightEyelidBrush" GradientOrigin="0.5,0.5" Center="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+            <GradientStop Color="#FFFCE0D4" Offset="0.0"/>
+            <GradientStop Color="#FFFCD6C9" Offset="0.80"/>
+            <GradientStop Color="#00FCD6C9" Offset="1.0"/>
+        </RadialGradientBrush>
+
+        <!-- 嘴巴柔边肤色遮罩 -->
+        <RadialGradientBrush x:Key="MouthCoverBrush" GradientOrigin="0.5,0.5" Center="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+            <GradientStop Color="#FFFFE8DA" Offset="0.0"/>
+            <GradientStop Color="#FFFFE5D6" Offset="0.78"/>
+            <GradientStop Color="#00FFE5D6" Offset="1.0"/>
+        </RadialGradientBrush>
+
+        <!-- 害羞/困倦腮红光晕 -->
+        <RadialGradientBrush x:Key="BlushBrush">
+            <GradientStop Color="#88FF7CA8" Offset="0.0"/>
+            <GradientStop Color="#00FF7CA8" Offset="1.0"/>
+        </RadialGradientBrush>
+
+        <!-- 【伴奏态】音符 & 星星破框漂浮动画 -->
+        <Storyboard x:Key="FloatingParticles" RepeatBehavior="Forever">
+            <DoubleAnimation Storyboard.TargetName="Note1" Storyboard.TargetProperty="(Canvas.Top)" From="110" To="18" Duration="0:0:2.6"/>
+            <DoubleAnimation Storyboard.TargetName="Note1" Storyboard.TargetProperty="(Canvas.Left)" From="258" To="286" Duration="0:0:2.6"/>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Note1" Storyboard.TargetProperty="Opacity">
+                <LinearDoubleKeyFrame KeyTime="0:0:0.0" Value="0"/>
+                <LinearDoubleKeyFrame KeyTime="0:0:0.5" Value="1"/>
+                <LinearDoubleKeyFrame KeyTime="0:0:2.0" Value="0.9"/>
+                <LinearDoubleKeyFrame KeyTime="0:0:2.6" Value="0"/>
+            </DoubleAnimationUsingKeyFrames>
+
+            <DoubleAnimation Storyboard.TargetName="Sparkle2" Storyboard.TargetProperty="(Canvas.Top)" From="135" To="42" Duration="0:0:3.0" BeginTime="0:0:0.9"/>
+            <DoubleAnimation Storyboard.TargetName="Sparkle2" Storyboard.TargetProperty="(Canvas.Left)" From="32" To="6" Duration="0:0:3.0" BeginTime="0:0:0.9"/>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Sparkle2" Storyboard.TargetProperty="Opacity" BeginTime="0:0:0.9">
+                <LinearDoubleKeyFrame KeyTime="0:0:0.0" Value="0"/>
+                <LinearDoubleKeyFrame KeyTime="0:0:0.5" Value="0.95"/>
+                <LinearDoubleKeyFrame KeyTime="0:0:2.3" Value="0.85"/>
+                <LinearDoubleKeyFrame KeyTime="0:0:3.0" Value="0"/>
+            </DoubleAnimationUsingKeyFrames>
+        </Storyboard>
+
+        <!-- 【催睡态】鼻涕泡一鼓一缩 + Zzz 缓缓飘起 -->
+        <Storyboard x:Key="SleepEffectsStoryboard" RepeatBehavior="Forever">
+            <DoubleAnimation Storyboard.TargetName="BubbleScale" Storyboard.TargetProperty="ScaleX" From="0.45" To="1.15" Duration="0:0:1.35" AutoReverse="True">
+                <DoubleAnimation.EasingFunction>
+                    <SineEase EasingMode="EaseInOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="BubbleScale" Storyboard.TargetProperty="ScaleY" From="0.45" To="1.15" Duration="0:0:1.35" AutoReverse="True">
+                <DoubleAnimation.EasingFunction>
+                    <SineEase EasingMode="EaseInOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+
+            <DoubleAnimation Storyboard.TargetName="Zzz1" Storyboard.TargetProperty="(Canvas.Top)" From="108" To="26" Duration="0:0:2.8"/>
+            <DoubleAnimation Storyboard.TargetName="Zzz1" Storyboard.TargetProperty="(Canvas.Left)" From="230" To="268" Duration="0:0:2.8"/>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Zzz1" Storyboard.TargetProperty="Opacity">
+                <LinearDoubleKeyFrame KeyTime="0:0:0.0" Value="0"/>
+                <LinearDoubleKeyFrame KeyTime="0:0:0.5" Value="1"/>
+                <LinearDoubleKeyFrame KeyTime="0:0:2.1" Value="0.9"/>
+                <LinearDoubleKeyFrame KeyTime="0:0:2.8" Value="0"/>
+            </DoubleAnimationUsingKeyFrames>
+
+            <DoubleAnimation Storyboard.TargetName="Zzz2" Storyboard.TargetProperty="(Canvas.Top)" From="116" To="16" Duration="0:0:3.2" BeginTime="0:0:1.2"/>
+            <DoubleAnimation Storyboard.TargetName="Zzz2" Storyboard.TargetProperty="(Canvas.Left)" From="242" To="284" Duration="0:0:3.2" BeginTime="0:0:1.2"/>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Zzz2" Storyboard.TargetProperty="Opacity" BeginTime="0:0:1.2">
+                <LinearDoubleKeyFrame KeyTime="0:0:0.0" Value="0"/>
+                <LinearDoubleKeyFrame KeyTime="0:0:0.6" Value="1"/>
+                <LinearDoubleKeyFrame KeyTime="0:0:2.4" Value="0.9"/>
+                <LinearDoubleKeyFrame KeyTime="0:0:3.2" Value="0"/>
+            </DoubleAnimationUsingKeyFrames>
+        </Storyboard>
+    </UserControl.Resources>
+
+    <!-- Viewbox 自动等比缩放，保证在任何尺寸下五官坐标 1:1 精准对齐 -->
+    <Viewbox Stretch="Uniform">
+        <!-- 320x320 外画布：四周预留 16px 给弹跳和飘浮特效，绝不裁边 -->
+        <Canvas Width="320" Height="320" ClipToBounds="False">
+
+            <!-- 288x288 主头像舞台（与 avatar_circle.png 像素坐标完全一一对应） -->
+            <Canvas x:Name="AvatarStage" Canvas.Left="16" Canvas.Top="16" Width="288" Height="288" RenderTransformOrigin="0.5,0.88">
+                <Canvas.RenderTransform>
+                    <TransformGroup>
+                        <ScaleTransform x:Name="BodyScale" ScaleX="1" ScaleY="1"/>
+                        <RotateTransform x:Name="BodyRotate" Angle="0"/>
+                        <TranslateTransform x:Name="BodyTrans" X="0" Y="0"/>
+                    </TransformGroup>
+                </Canvas.RenderTransform>
+
+                <!-- 0. 带草莓粉圆框的原图 -->
+                <Image Source="/avatar.png" Width="288" Height="288"
+                       Stretch="Fill" RenderOptions.BitmapScalingMode="HighQuality"/>
+
+                <!-- 1. 额外腮红光晕（在眼睛下方自然提气色） -->
+                <Canvas x:Name="BlushOverlay" Opacity="0.35" IsHitTestVisible="False">
+                    <Ellipse Canvas.Left="104" Canvas.Top="118" Width="26" Height="16" Fill="{StaticResource BlushBrush}"/>
+                    <Ellipse Canvas.Left="166" Canvas.Top="125" Width="26" Height="16" Fill="{StaticResource BlushBrush}"/>
+                </Canvas>
+
+                <!-- 2. 温柔闭眼层（眨眼 & 睡觉共用，精准覆盖左眼(126,111)与右眼(174,118)） -->
+                <Canvas x:Name="BlinkEyesOverlay" Visibility="Collapsed" IsHitTestVisible="False">
+                    <!-- 肤色柔边遮罩 -->
+                    <Ellipse Canvas.Left="107" Canvas.Top="96" Width="38" Height="30" Fill="{StaticResource LeftEyelidBrush}"/>
+                    <Ellipse Canvas.Left="155" Canvas.Top="103" Width="38" Height="30" Fill="{StaticResource RightEyelidBrush}"/>
+
+                    <!-- 贴合歪头角度的温柔闭眼睫毛线 ◡ ◡ -->
+                    <Path Stroke="#FF6A322F" StrokeThickness="3.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                          Data="M 113,110 Q 126,120 139,112"/>
+                    <Path Stroke="#FF6A322F" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                          Data="M 113,110 L 109,108"/>
+
+                    <Path Stroke="#FF6A322F" StrokeThickness="3.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                          Data="M 161,117 Q 174,127 187,119"/>
+                    <Path Stroke="#FF6A322F" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                          Data="M 187,119 L 191,118"/>
+                </Canvas>
+
+                <!-- 3. 打哈欠表情层（> < 挤眼 + 泪花 + 张大的草莓小嘴） -->
+                <Canvas x:Name="YawnFaceOverlay" Visibility="Collapsed" IsHitTestVisible="False">
+                    <!-- 覆盖双眼 -->
+                    <Ellipse Canvas.Left="107" Canvas.Top="96" Width="38" Height="30" Fill="{StaticResource LeftEyelidBrush}"/>
+                    <Ellipse Canvas.Left="155" Canvas.Top="103" Width="38" Height="30" Fill="{StaticResource RightEyelidBrush}"/>
+
+                    <!-- > < 困困挤眼线 -->
+                    <Path Stroke="#FF6A322F" StrokeThickness="3.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                          Data="M 115,105 L 136,112 L 116,118"/>
+                    <Path Stroke="#FF6A322F" StrokeThickness="3.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                          Data="M 185,113 L 164,119 L 184,126"/>
+
+                    <!-- 眼角蓝色困困小泪珠 -->
+                    <Ellipse Canvas.Left="109" Canvas.Top="118" Width="8" Height="6" Fill="#CC7DD3FC"/>
+                    <Ellipse Canvas.Left="182" Canvas.Top="125" Width="8" Height="6" Fill="#CC7DD3FC"/>
+
+                    <!-- 覆盖原本微笑小嘴 (147,141)，换成张大的圆润哈欠嘴 -->
+                    <Ellipse Canvas.Left="133" Canvas.Top="133" Width="28" Height="16" Fill="{StaticResource MouthCoverBrush}"/>
+                    <Canvas Canvas.Left="139" Canvas.Top="135" Width="16" Height="18" RenderTransformOrigin="0.5,0.5">
+                        <Canvas.RenderTransform>
+                            <RotateTransform Angle="7"/>
+                        </Canvas.RenderTransform>
+                        <Ellipse Width="15" Height="17" Fill="#FFFF6488" Stroke="#FF8A4440" StrokeThickness="2"/>
+                        <Ellipse Canvas.Left="3" Canvas.Top="9" Width="9" Height="6" Fill="#FFFFB3C6"/>
+                    </Canvas>
+                </Canvas>
+
+                <!-- 4. 催睡态夜晚微暗滤镜（严格裁在圆形头像内部，不污染透明圆角） -->
+                <Ellipse x:Name="NightTint" Canvas.Left="8" Canvas.Top="8" Width="272" Height="272"
+                         Fill="#38221848" Visibility="Collapsed" IsHitTestVisible="False"/>
+            </Canvas>
+
+            <!-- ========== 破框外层特效（全部用 Canvas，保证定位与动画 100% 生效！） ========== -->
+
+            <!-- 【伴奏态】飘浮音符 & 星光 -->
+            <Canvas x:Name="VibingParticles" Width="320" Height="320" IsHitTestVisible="False">
+                <TextBlock x:Name="Note1" Text="♫" FontSize="32" FontWeight="Bold" Foreground="#FFFF5C93"
+                           Canvas.Left="258" Canvas.Top="110" Opacity="0">
+                    <TextBlock.Effect>
+                        <DropShadowEffect Color="White" BlurRadius="6" ShadowDepth="0" Opacity="0.9"/>
+                    </TextBlock.Effect>
+                </TextBlock>
+                <TextBlock x:Name="Sparkle2" Text="✦" FontSize="26" FontWeight="Bold" Foreground="#FFFF9EC4"
+                           Canvas.Left="32" Canvas.Top="135" Opacity="0"/>
+            </Canvas>
+
+            <!-- 【哈欠态】额角汗珠 + 困困气泡 -->
+            <Canvas x:Name="YawningParticles" Width="320" Height="320" Visibility="Collapsed" IsHitTestVisible="False">
+                <!-- 左侧脸颊上方的小水滴 -->
+                <Path Canvas.Left="104" Canvas.Top="100" Width="18" Height="24" Stretch="Fill"
+                      Fill="#E67DD3FC" Stroke="#FF38BDF8" StrokeThickness="1.8"
+                      Data="M 9,0 C 9,0 18,12 18,17 C 18,21 14,24 9,24 C 4,24 0,21 0,17 C 0,12 9,0 9,0 Z">
+                    <Path.RenderTransform>
+                        <RotateTransform Angle="-16"/>
+                    </Path.RenderTransform>
+                </Path>
+
+                <!-- 右上角软萌 Yawn 气泡 -->
+                <Border Canvas.Left="206" Canvas.Top="28" CornerRadius="14" Padding="10,4"
+                        Background="#F2FFF5F8" BorderBrush="#FFFF85B3" BorderThickness="2.2">
+                    <TextBlock Text="Yawn~" FontSize="19" FontWeight="Bold" Foreground="#FFFF5C93"/>
+                </Border>
+            </Canvas>
+
+            <!-- 【催睡态】小弯月贴纸 + 呼噜鼻涕泡 + 飘浮 zZ -->
+            <Canvas x:Name="SleepParticles" Width="320" Height="320" Visibility="Collapsed" IsHitTestVisible="False">
+                <!-- 右上角小弯月徽章（不遮挡原画可爱小熊贝雷帽！） -->
+                <Border Canvas.Left="234" Canvas.Top="16" Width="44" Height="44" CornerRadius="22"
+                        Background="#F0322659" BorderBrush="#FFFF9EC4" BorderThickness="2.5">
+                    <TextBlock Text="🌙" FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+
+                <!-- 嘴角呼噜透明蓝泡泡（原点在嘴角处，一涨一缩） -->
+                <Ellipse x:Name="Bubble" Canvas.Left="166" Canvas.Top="150" Width="28" Height="28"
+                         Fill="#9993E5FF" Stroke="#DDFFFFFF" StrokeThickness="2" RenderTransformOrigin="0.1,0.5">
+                    <Ellipse.RenderTransform>
+                        <ScaleTransform x:Name="BubbleScale" ScaleX="0.5" ScaleY="0.5"/>
+                    </Ellipse.RenderTransform>
+                </Ellipse>
+
+                <!-- 飘浮的 zZ -->
+                <TextBlock x:Name="Zzz1" Text="zZ" FontSize="26" FontWeight="Bold" Foreground="#FFFF85B3"
+                           Canvas.Left="230" Canvas.Top="108" Opacity="0">
+                    <TextBlock.Effect>
+                        <DropShadowEffect Color="White" BlurRadius="5" ShadowDepth="0" Opacity="0.9"/>
+                    </TextBlock.Effect>
+                </TextBlock>
+                <TextBlock x:Name="Zzz2" Text="Z" FontSize="34" FontWeight="Bold" Foreground="#FFFF5C93"
+                           Canvas.Left="242" Canvas.Top="116" Opacity="0">
+                    <TextBlock.Effect>
+                        <DropShadowEffect Color="White" BlurRadius="5" ShadowDepth="0" Opacity="0.9"/>
+                    </TextBlock.Effect>
+                </TextBlock>
+            </Canvas>
+        </Canvas>
+    </Viewbox>
+</UserControl>

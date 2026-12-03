@@ -36,6 +36,9 @@ internal static class NativeMethods
     [DllImport("user32.dll")]
     public static extern bool UnregisterHotKey(IntPtr hWnd, int id);
 
+    [DllImport("user32.dll", SetLastError = true)]
+    public static extern bool DestroyIcon(IntPtr hIcon);
+
     /// <summary>获取距离上次键鼠操作过去了多少秒</summary>
     public static double GetIdleSeconds()
     {

@@ -91,7 +91,7 @@ public partial class SupervisorViewModel : ObservableObject, IDisposable
         switch (mood)
         {
             case SupervisorMood.Vibing:
-                StatusText = "小猫伴奏中 · 安心敲代码吧 ♪";
+                StatusText = "小然伴奏中 ♪";
                 NoiseIntensity = 0.0;
                 break;
 
