@@ -51,11 +51,11 @@ public sealed class TrayService : IDisposable
                 _autoStartItem.Checked = target;
                 ShowTip(
                     target ? "开机自启已开启 🎀" : "开机自启已关闭",
-                    target ? "以后每次开机，监督娘都会准时在右下角等你哦~" : "已从系统开机启动项中移除。");
+                    target ? "以后每次开机，小然都会准时在右下角等你哦~" : "已从系统开机启动项中移除。");
             }
         };
 
-        var exitItem = new WinForms.ToolStripMenuItem("🚪 退出摸鱼监督娘");
+        var exitItem = new WinForms.ToolStripMenuItem("🚪 退出小然喵");
         exitItem.Click += (_, _) => exitApp();
 
         _menu.Items.AddRange(new WinForms.ToolStripItem[]
@@ -73,14 +73,14 @@ public sealed class TrayService : IDisposable
         // 每次右键展开前自动同步最新文案和自启状态
         _menu.Opening += (_, _) =>
         {
-            _toggleVisibleItem.Text = isWindowVisible() ? "🙈 隐藏到托盘" : "🎀 显示监督娘";
+            _toggleVisibleItem.Text = isWindowVisible() ? "🙈 隐藏到托盘" : "🎀 显示小然喵";
             _autoStartItem.Checked = AutoStartService.IsEnabled();
         };
 
         _notifyIcon = new WinForms.NotifyIcon
         {
             Icon = _trayIcon,
-            Text = "🎀 摸鱼监督娘（左键显隐 · 右键菜单）",
+            Text = "🎀 小然喵（左键显隐 · 右键菜单）",
             ContextMenuStrip = _menu,
             Visible = true
         };
