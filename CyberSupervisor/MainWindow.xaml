@@ -1,0 +1,194 @@
+﻿<Window x:Class="CyberSupervisor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:CyberSupervisor"
+        Title="CyberSupervisor"
+        Width="260" Height="206"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        MouseLeftButtonDown="OnDragMove">
+
+    <Window.Resources>
+        <!-- 柔和的草莓粉横向扫描线 -->
+        <DrawingBrush x:Key="PinkScanlineBrush" TileMode="Tile" Viewport="0,0,4,4" ViewportUnits="Absolute">
+            <DrawingBrush.Drawing>
+                <GeometryDrawing Brush="#15FF6B9D">
+                    <GeometryDrawing.Geometry>
+                        <RectangleGeometry Rect="0,0,4,1.5"/>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+            </DrawingBrush.Drawing>
+        </DrawingBrush>
+
+        <!-- 顶栏圆润糖果小按钮样式 -->
+        <Style x:Key="CandyIconButton" TargetType="Button">
+            <Setter Property="Background" Value="#44FFFFFF"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Width" Value="20"/>
+            <Setter Property="Height" Value="20"/>
+            <Setter Property="Margin" Value="3,0,0,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="10">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#BBFFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="10,16,10,10">
+        <!-- 左猫耳 -->
+        <Canvas Width="36" Height="24" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="18,-15,0,0" IsHitTestVisible="False">
+            <Polygon Points="2,24 12,2 34,24" Fill="#F2FFD6E8" Stroke="#FF85B3" StrokeThickness="1.6" StrokeLineJoin="Round"/>
+            <Polygon Points="9,21 14,9 26,21" Fill="#FFFF9EC4"/>
+        </Canvas>
+
+        <!-- 右猫耳 -->
+        <Canvas Width="36" Height="24" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-15,18,0" IsHitTestVisible="False">
+            <Polygon Points="2,24 24,2 34,24" Fill="#F2FFD6E8" Stroke="#FF85B3" StrokeThickness="1.6" StrokeLineJoin="Round"/>
+            <Polygon Points="10,21 22,9 27,21" Fill="#FFFF9EC4"/>
+        </Canvas>
+
+        <!-- 顶部圆润小草莓指示灯（劝睡态呼吸闪烁） -->
+        <Ellipse Width="22" Height="11" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,-5,0,0">
+            <Ellipse.Style>
+                <Style TargetType="Ellipse">
+                    <Setter Property="Fill" Value="#FFFF85B3"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Mood}" Value="Yawning">
+                            <Setter Property="Fill" Value="#FFFFA66B"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Mood}" Value="SleepPolice">
+                            <Setter Property="Fill" Value="#FFFF3B6B"/>
+                            <DataTrigger.EnterActions>
+                                <BeginStoryboard x:Name="BlinkLamp">
+                                    <Storyboard RepeatBehavior="Forever" AutoReverse="True">
+                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" From="1.0" To="0.25" Duration="0:0:0.45"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </DataTrigger.EnterActions>
+                            <DataTrigger.ExitActions>
+                                <StopStoryboard BeginStoryboardName="BlinkLamp"/>
+                            </DataTrigger.ExitActions>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Ellipse.Style>
+        </Ellipse>
+
+        <!-- 半透明草莓牛奶粉主外壳 -->
+        <Border CornerRadius="20" BorderThickness="2" Padding="12,10">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#EEFFF0F6" Offset="0"/>
+                    <GradientStop Color="#EEFFD6E8" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <Border.Effect>
+                <DropShadowEffect Color="#FF85B3" BlurRadius="14" ShadowDepth="2" Opacity="0.32"/>
+            </Border.Effect>
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="BorderBrush" Value="#FFFF85B3"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Mood}" Value="Yawning">
+                            <Setter Property="BorderBrush" Value="#FFFFA66B"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Mood}" Value="SleepPolice">
+                            <Setter Property="BorderBrush" Value="#FFFF4D7D"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- 顶栏：标题 + 计时 + 糖果按钮 -->
+                <DockPanel Grid.Row="0" Margin="0,0,0,7">
+                    <TextBlock Text="🎀 摸鱼监督喵" Foreground="#7A3656" FontSize="11.5" FontWeight="Bold" VerticalAlignment="Center"/>
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" HorizontalAlignment="Right">
+                        <Border Background="#77FFFFFF" CornerRadius="8" Padding="6,1" Margin="0,0,4,0" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding StreakDisplay}" Foreground="#C4457B" FontFamily="Consolas" FontSize="11" FontWeight="SemiBold"/>
+                        </Border>
+                        <Button Content="⚡" ToolTip="切换状态预览" Command="{Binding CyclePreviewMoodCommand}"
+                                Style="{StaticResource CandyIconButton}" Foreground="#FF5C93"/>
+                        <Button Content="↺" ToolTip="已休息 / 重置计时" Command="{Binding ResetStreakCommand}"
+                                Style="{StaticResource CandyIconButton}" Foreground="#B565A7"/>
+                        <Button Content="×" ToolTip="关闭" Click="OnCloseClick"
+                                Style="{StaticResource CandyIconButton}" Foreground="#FF3B6B"/>
+                    </StackPanel>
+                </DockPanel>
+
+                <!-- 核心奶油粉复古小屏：荧光示波器 + 逐帧像素小猫 + 扫描线 -->
+                <Border Grid.Row="1" CornerRadius="14" Background="#FFF9FC" ClipToBounds="True" BorderBrush="#FFFFB8D4" BorderThickness="1.5">
+                    <Grid>
+                        <local:OscilloscopeCanvas x:Name="ScopeCanvas" NoiseIntensity="{Binding NoiseIntensity}">
+                            <local:OscilloscopeCanvas.Style>
+                                <Style TargetType="local:OscilloscopeCanvas">
+                                    <Setter Property="TraceColor" Value="#FF6B9D"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Mood}" Value="Yawning">
+                                            <Setter Property="TraceColor" Value="#FF9A62"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Mood}" Value="SleepPolice">
+                                            <Setter Property="TraceColor" Value="#FF3B6B"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </local:OscilloscopeCanvas.Style>
+                        </local:OscilloscopeCanvas>
+
+                        <!-- 64x64 锐利像素小猫（4倍整数像素放大） -->
+                        <local:PixelCatSprite Mood="{Binding Mood}"
+                                              Width="68" Height="68"
+                                              HorizontalAlignment="Center" VerticalAlignment="Center"
+                                              IsHitTestVisible="False"/>
+
+                        <!-- 粉色扫描线蒙层 -->
+                        <Rectangle Fill="{StaticResource PinkScanlineBrush}" IsHitTestVisible="False"/>
+                    </Grid>
+                </Border>
+
+                <!-- 软萌提醒灯牌 -->
+                <TextBlock Grid.Row="2" Text="{Binding StatusText}"
+                           Foreground="#7A3656" FontSize="11.5" FontWeight="SemiBold"
+                           Margin="0,7,0,2" TextTrimming="CharacterEllipsis" HorizontalAlignment="Center"/>
+
+                <!-- 底部快捷键提示 -->
+                <TextBlock Grid.Row="3" HorizontalAlignment="Center" FontSize="9.5" Foreground="#B87A96">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Text" Value="Ctrl+Alt+M 开启幽灵穿透 · 拖拽移动"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsClickThrough}" Value="True">
+                                    <Setter Property="Text" Value="👻 幽灵穿透中 · Ctrl+Alt+M 唤醒小猫"/>
+                                    <Setter Property="Foreground" Value="#FFE04882"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
